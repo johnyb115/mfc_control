@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UFC-1660 Controller</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>UFC-1660 Controller</h1>
+    <div id="hw" class="subtle"></div>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-title">Live Flow</div>
+      <div class="kpi"><span id="pct">--.-</span><small>%FS</small></div>
+      <div class="kpi-sub"><b>Monitor:</b> <span id="vm">-.---</span> V</div>
+      <div class="kpi-sub"><b>Estimated:</b> <span id="sccm">--.-</span> sccm (<span id="fs">50</span> sccm FS)</div>
+      <div class="bar"><div id="bar" class="fill"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Setpoint</div>
+      <div class="row">
+        <input type="range" id="slider" min="0" max="100" step="0.1" value="0" oninput="sliderval.innerText=this.value">
+        <span class="mono"><span id="sliderval">0</span> %FS</span>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="setPercent()">Set</button>
+        <button class="btn" onclick="startToTarget()">Start 0→Target</button>
+        <button class="btn ghost" onclick="stopFlow()">Stop (0%)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">sccm & Full-Scale</div>
+      <div class="row">
+        <label>Set by sccm</label>
+        <input type="number" id="sccm_in" step="0.1" value="0">
+        <button class="btn" onclick="setSccm()">Apply</button>
+      </div>
+      <div class="row">
+        <label>Full-Scale (sccm)</label>
+        <input type="number" id="fs_in" step="0.1" value="50">
+        <button class="btn" onclick="setFS()">Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ramp</div>
+      <div class="row">
+        <label>From</label><input type="number" id="r0" step="0.1" value="0"> %
+        <label>To</label><input type="number" id="r1" step="0.1" value="50"> %
+        <label>Over</label><input type="number" id="rt" step="0.1" value="5"> s
+      </div>
+      <div class="row">
+        <button class="btn" onclick="runRamp()">Run Ramp</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="subtle">
+    <p><b>FS</b> (Full-Scale) is your MFC’s rated max flow. Conversions: %FS⇄sccm use FS. Signals are always 0–5 V.</p>
+  </footer>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
